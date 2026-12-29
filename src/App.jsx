@@ -207,7 +207,7 @@ export default function App() {
             <p>Have a role or a project in mind? Reach me at</p>
             <a className="btn btn-primary" href="mailto:rpratima.work@gmail.com">rpratima.work@gmail.com</a>
             <div className="actions">
-              <a className="btn" href="https://www.linkedin.com/in/pratima-rijal-10660a237">LinkedIn</a>
+              <a className="btn" href="https://www.linkedin.com/in/pratima-rijal-a6a74a423">LinkedIn</a>
               <a className="btn" href="https://github.com/rpratimawork">GitHub</a>
               <a className="btn" href="tel:+919064736255">+91 90647 36255</a>
             </div>
