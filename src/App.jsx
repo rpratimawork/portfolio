@@ -1,7 +1,8 @@
+// Add a `link` URL to a project to show its "Learn more" link
 const projects = [
-  { title: 'Project One', description: 'A short description of your first project.', link: '#' },
-  { title: 'Project Two', description: 'A short description of your second project.', link: '#' },
-  { title: 'Project Three', description: 'A short description of your third project.', link: '#' },
+  { title: 'Project One', description: 'A short description of your first project.' },
+  { title: 'Project Two', description: 'A short description of your second project.' },
+  { title: 'Project Three', description: 'A short description of your third project.' },
 ]
 
 const skills = ['JavaScript', 'React', 'HTML & CSS', 'Git']
@@ -40,7 +41,7 @@ export default function App() {
               <article className="card" key={p.title}>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
-                <a href={p.link}>Learn more →</a>
+                {p.link && <a href={p.link}>Learn more →</a>}
               </article>
             ))}
           </div>

@@ -1,0 +1,66 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Switch to `npm ci` once package-lock.json is committed
+      - run: npm install
+      - run: npm run build
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium
+
+      - name: Test the built site
+        run: |
+          npm run preview -- --port 4173 --strictPort &
+          curl -sSf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:4173/portfolio/
+          pytest --base-url http://localhost:4173/portfolio/ --html=report/index.html --self-contained-html
+
+      - name: Upload test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: |
+            report/
+            test-results/
+          if-no-files-found: ignore
+
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v6
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
