@@ -20,7 +20,7 @@ UI tests written with pytest and Playwright live in `tests/`:
 | File | Checks |
 |---|---|
 | `test_page.py` | Title and heading, no console or HTTP errors |
-| `test_navigation.py` | Nav links and buttons scroll to the right section |
+| `test_navigation.py` | Nav links and buttons scroll to the right section, and the header doesn't cover headings |
 | `test_links.py` | No dead or placeholder links |
 | `test_layout.py` | No sideways scrolling on mobile, tablet and desktop |
 | `test_accessibility.py` | No axe-core violations |

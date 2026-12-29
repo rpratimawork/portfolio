@@ -14,7 +14,7 @@ def test_layout_fits_screen(page, viewport):
     page.set_viewport_size(viewport)
     page.goto("./")
 
-    for name in ("About", "Projects", "Contact"):
+    for name in ("About", "Experience", "Projects", "Contact"):
         expect(page.get_by_role("link", name=name)).to_be_in_viewport(ratio=1)
 
     overflow = page.evaluate(
