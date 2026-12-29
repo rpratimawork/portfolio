@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio page for Pratima Rijal, built with React + Vite.
+Personal portfolio page, built with React + Vite.
 
 ## Getting started
 
