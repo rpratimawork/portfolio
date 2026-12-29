@@ -5,6 +5,8 @@ const projects = [
     description:
       'Automated pytest and Playwright tests for this site, covering navigation, links, responsive layout and accessibility. GitHub Actions publishes the site only when they all pass.',
     link: 'https://github.com/rpratimawork/portfolio',
+    tags: ['pytest', 'Playwright', 'GitHub Actions'],
+    featured: true,
   },
   { title: 'Project Two', description: 'A short description of your second project.' },
   { title: 'Project Three', description: 'A short description of your third project.' },
@@ -16,7 +18,10 @@ export default function App() {
   return (
     <>
       <header className="nav">
-        <strong>Pratima Rijal</strong>
+        <strong className="brand">
+          <span className="logo" aria-hidden="true">PR</span>
+          Pratima Rijal
+        </strong>
         <nav>
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
@@ -26,26 +31,37 @@ export default function App() {
 
       <main>
         <section className="hero">
-          <h1>Hi, I'm Pratima Rijal</h1>
-          <p>Welcome to my portfolio. I build things for the web.</p>
-          <a className="btn" href="#projects">View my work</a>
+          <p className="eyebrow">QA Automation Engineer</p>
+          <h1>Hi, I'm <span className="gradient-text">Pratima Rijal</span></h1>
+          <p className="tagline">I build automated tests that help teams ship with confidence.</p>
+          <div className="actions">
+            <a className="btn btn-primary" href="#projects">View my work</a>
+            <a className="btn" href="#contact">Get in touch</a>
+          </div>
         </section>
 
         <section id="about">
           <h2>About</h2>
-          <p>Write a short bio here about who you are and what you do.</p>
-          <ul className="skills">
-            {skills.map((s) => <li key={s}>{s}</li>)}
-          </ul>
+          <div className="glass panel">
+            <p>Write a short bio here about who you are and what you do.</p>
+            <ul className="chips">
+              {skills.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
         </section>
 
         <section id="projects">
           <h2>Projects</h2>
           <div className="grid">
             {projects.map((p) => (
-              <article className="card" key={p.title}>
+              <article className={p.featured ? 'glass card featured' : 'glass card'} key={p.title}>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
+                {p.tags && (
+                  <ul className="chips">
+                    {p.tags.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                )}
                 {p.link && <a href={p.link}>Learn more →</a>}
               </article>
             ))}
@@ -54,7 +70,10 @@ export default function App() {
 
         <section id="contact">
           <h2>Contact</h2>
-          <p>Reach me at <a href="mailto:you@example.com">you@example.com</a></p>
+          <div className="glass panel contact">
+            <p>Have a role or a project in mind? Reach me at</p>
+            <a className="btn btn-primary" href="mailto:you@example.com">you@example.com</a>
+          </div>
         </section>
       </main>
 
