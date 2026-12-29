@@ -1,6 +1,11 @@
 // Add a `link` URL to a project to show its "Learn more" link
 const projects = [
-  { title: 'Project One', description: 'A short description of your first project.' },
+  {
+    title: 'Portfolio UI Test Suite',
+    description:
+      'Automated pytest and Playwright tests for this site, covering navigation, links, responsive layout and accessibility. GitHub Actions publishes the site only when they all pass.',
+    link: 'https://github.com/rpratimawork/portfolio',
+  },
   { title: 'Project Two', description: 'A short description of your second project.' },
   { title: 'Project Three', description: 'A short description of your third project.' },
 ]
